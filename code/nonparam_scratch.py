@@ -4,7 +4,7 @@ nonparam_scratch.py -- Friedman test & Chi-square tests, viet TU DAU (from scrat
 Quy dinh de bai: KHONG dung ham kiem dinh co san (scipy.stats.friedmanchisquare,
 chi2_contingency, chisquare, ...). Module nay chi import thu vien chuan:
 `math`, `random`, `itertools`. Ngay ca ham phan phoi chi2 / F / chuan cung tu cai dat
-(ham gamma / beta bat day du, dung chuoi + phan so lien tuc).
+(ham gamma / beta khong day du, dung chuoi + phan so lien tuc).
 
 Noi dung
     1. Ham dac biet va phan phoi : chi2_sf, f_sf, norm_sf, chi2_isf
@@ -63,7 +63,7 @@ def _gamma_q_cfrac(a, x):
 
 
 def gamma_q(a, x):
-    """Ham gamma bat toan chinh quy Q(a, x) = 1 - P(a, x)."""
+    """Ham gamma khong day du chinh quy hoa Q(a, x) = 1 - P(a, x)."""
     if x <= 0:
         return 1.0
     if x < a + 1.0:                       # x nho: tinh P(a, x) bang chuoi
@@ -74,7 +74,7 @@ def gamma_q(a, x):
 # >>> slide:pvalue
 def chi2_sf(x, df):
     """p-value = P(chi2_df > x) = Q(df/2, x/2)."""
-    # Q(a, x): hàm gamma bất toàn, tự cài đặt ở trên
+    # Q(a, x): hàm gamma không đầy đủ, tự cài đặt ở trên
     return gamma_q(df / 2.0, x / 2.0)
 # <<< slide
 
