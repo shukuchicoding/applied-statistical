@@ -2,7 +2,7 @@
 
 Nhóm 4: Lê Minh Việt Anh · Trần Văn Hậu · Bùi Việt Hoàng
 
-Slide: `slides/main.pdf` (15 trang) · Demo: `code/gui_demo.py` (Python 3.8+, cần `tkinter`, `matplotlib`, `numpy`).
+Slide: `main.pdf` (17 trang) · Demo: `code/gui_demo.py` (Python 3.8+, cần `tkinter`, `matplotlib`, `numpy`).
 
 ## Chuẩn bị trước giờ trình bày
 
@@ -21,17 +21,17 @@ python demo.py all        # dự phòng: chạy 9 bài toán trên terminal (kh�
 | Phút | Slide | Nói gì |
 |---|---|---|
 | 0:00 | Tiêu đề, nội dung | Giới thiệu nhóm. Hai kiểm định phi tham số, có code tự viết và demo. |
-| 0:30 | Kiểm định phi tham số là gì? | Không giả định dạng phân phối; dùng thứ hạng / số đếm. Giá trị 100 chỉ còn là hạng 5. Cách làm chung: dữ liệu gốc → hạng / số đếm → thống kê → phân phối đã biết khi H₀ đúng. |
-| 1:30 | Các phương pháp kiểm định phi tham số | Đọc theo cột: use case, dữ liệu đầu vào, thiết kế mẫu, tương ứng có tham số. Hai hàng tô màu là phần trình bày: Friedman (khối đầy đủ, đo lặp lại) và Chi-square (số đếm). |
-| 3:00 | Friedman: ý tưởng | Người dễ tính / khó tính chấm khác thang; xếp hạng trong từng khối thì công bằng. |
-| 3:45 | Các bước Friedman | Nhấn bước 2 (phát hiện giá trị trùng, ghi cỡ t) và bước 5 (C = 1 − Σ(t³ − t)/(n·k·(k² − 1)), Q chia cho C). |
-| 5:00 | Cài đặt Friedman | `midranks`: hạng trung bình và danh sách nhóm trùng; `friedman_core`: nhãn B2–B6 khớp các bước; `chi2_sf`: p-value tự tính bằng hàm gamma bất toàn. |
-| 6:00 | Chi-square: ý tưởng | So O với E; hai dạng goodness-of-fit (1 biến) và independence (2 biến). |
-| 6:45 | Các bước Chi-square | Hai cách tính E; kiểm tra E ≥ 5; bậc tự do. |
-| 7:30 | Cài đặt Chi-square | `chi2_gof_core` và `chi2_independence_core`, nhãn B3–B6. |
-| 8:15 | Demo (3 slide) | Giới thiệu nhanh 9 bài toán, rồi chuyển sang giao diện. |
+| 0:30 | Kiểm định phi tham số là gì? | Không giả định dạng phân phối. Ba biểu tượng bên trái: nên dùng khi dữ liệu thứ bậc / số đếm, mẫu nhỏ, có ngoại lai. Hình bên phải: giá trị 100 chỉ còn là hạng 5; hai số 5 chia đều hạng 2,5. Dải dưới: dữ liệu gốc → hạng / số đếm → thống kê Q, χ² → tra phân phối χ² ra p-value. |
+| 1:30 | Phân biệt với các phương pháp dễ nhầm | Mỗi cột một cặp: thẻ trên (tô màu) là phương pháp nhóm trình bày, thẻ dưới là phương pháp hay bị nhầm, dải giữa nói điểm khác nhau; đọc H₀ của từng thẻ. **Friedman vs Kruskal–Wallis**: cùng 6 khách nếm cả 4 loại cà phê (cùng nhóm) hay mỗi nhóm khách chỉ nếm một loại (nhóm khác nhau). **χ² goodness-of-fit vs Kolmogorov–Smirnov**: số đếm theo loại (xúc xắc) hay số đo liên tục (chiều cao có phân phối chuẩn không; D là khoảng lệch lớn nhất giữa bậc thang dữ liệu và đường F₀). **χ² independence vs McNemar**: mỗi người hỏi một lần (giới tính × cách đi học: mỗi cột là tỷ lệ nam / nữ của một phương tiện) hay cùng người hỏi hai lần (muốn mua trước và sau quảng cáo; McNemar chỉ so số người đổi ý: có → không (5) với không → có (20)). |
+| 3:00 | Friedman: ý tưởng | Người dễ tính / khó tính chấm khác thang; xếp hạng trong từng người thì ai cũng về thang 1..k. Bảng bên phải: mỗi hàng là một khối (người), mỗi cột là một lựa chọn; H₀: các lựa chọn như nhau; các khối phải độc lập. |
+| 3:45 | Các bước Friedman | Đi lần lượt 7 thẻ. Nhấn thẻ 2 (5 5 3 → 2,5 2,5 1: giá trị trùng nhận hạng trung bình, nhóm trùng cỡ t = 2) và thẻ 5 (C = 1 − Σ(t³ − t)/(n·k·(k² − 1)), Q chia cho C). Thẻ 7: p < α thì bác bỏ H₀. |
+| 5:00 | Cài đặt Friedman (2 slide) | Slide 1/2: `midranks` trả về hạng và danh sách nhóm trùng (hình: 5 5 3 8 → 2,5 2,5 1 4, ties = [2]); `chi2_sf`: p-value là diện tích đuôi phải, tự tính bằng hàm gamma bất toàn. Slide 2/2: `friedman_core`, nhãn B2–B6 khớp các bước (sơ đồ bên phải). |
+| 6:00 | Chi-square: ý tưởng | So O với E: O − E lớn → χ² lớn → nghi ngờ H₀. Hai dạng: goodness-of-fit (1 biến, so với tỷ lệ cho trước) và independence (2 biến, bảng chéo). |
+| 6:45 | Các bước Chi-square | 6 thẻ. Thẻ 2 là bảng số đếm của bài I1; thẻ 3: hai cách tính E; thẻ 4: kiểm tra E ≥ 5; thẻ 5: bậc tự do; thẻ 6: kết luận theo p. |
+| 7:30 | Cài đặt Chi-square (2 slide) | `chi2_gof_core` với xúc xắc: E = 120 × 1/6 = 20, χ² = 5,0, p ≈ 0,416 → chưa bác bỏ. `chi2_independence_core` với bài I1: ô Nam–Xe máy có E = 100 × 80 / 200 = 40; χ² ≈ 14,43, p ≈ 0,002 → bác bỏ. Nhãn B3–B6 khớp các bước. |
+| 8:15 | Demo (3 slide) | Mỗi slide 3 thẻ bài toán (hình, dữ liệu, H₀); mã F1–F3, G1–G3, I1–I3 trùng với giao diện. Giới thiệu nhanh rồi chuyển sang giao diện. |
 | 9:00 | **Demo giao diện** | Khoảng 4,5 phút, xem mục dưới. |
-| 13:30 | Tổng kết | Dùng kiểm định nào, khi nào; một ưu, một nhược mỗi loại. Cảm ơn, hỏi đáp. |
+| 13:30 | Tổng kết | Ba thẻ: dùng khi nào, một ưu (+), một nhược (−) mỗi loại. Cảm ơn, hỏi đáp. |
 
 ## Demo giao diện (khoảng 4,5 phút)
 
@@ -66,3 +66,4 @@ Các bài còn lại (F1 Cà phê, G1 Xúc xắc, I1 Đi học) để dùng khi 
 4. *Vì sao bậc tự do là k − 1 và (r − 1)(c − 1)?* Tổng hạng (hoặc tổng hàng, tổng cột) đã cố định, nên biết các giá trị còn lại thì suy ra được giá trị cuối.
 5. *p > α có nghĩa H₀ đúng?* Không, chỉ là chưa đủ bằng chứng để bác bỏ.
 6. *Nếu có ô E < 5 thì sao?* Gộp các nhóm nhỏ lại, hoặc dùng kiểm định chính xác (Fisher / p hoán vị); giao diện tự cảnh báo ở bước kiểm tra điều kiện.
+7. *Hỏi cùng một nhóm người trước và sau (có / không), dùng χ² independence được không?* Không: hai lần trả lời của cùng một người không độc lập. Dùng McNemar, chỉ so số người đổi từ "có" sang "không" với số người đổi từ "không" sang "có".
